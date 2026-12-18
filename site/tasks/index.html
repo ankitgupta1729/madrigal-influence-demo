@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-data="../renewal-lab/data/"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renewal tasks lab</title>
+<meta name="description" content="Renewal tasks lab: All five tasks. Interactive explorer of the renewal analysis on invented data, with step-by-step pictures, results tables, validation checks and downloads.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../renewal-lab/lab.css">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+</head><body>
+<header class="band"><div class="wrap hero">
+  <div>
+    <span class="tag">Renewal analytics · synthetic data</span>
+    <h1>Five analyses, one invented world</h1>
+    <p class="lead">Each page shows one renewal task working end to end on the same synthetic data: doctors, hospitals, patients, Velacur devices and payer plans that were all made up. The tasks feed each other exactly as in the real project.</p>
+    <p class="small" id="hub-meta"></p>
+  </div>
+  <figure class="card" style="margin:0">
+    <svg class="svgbox" viewBox="0 0 640 330" role="img" aria-label="How the five tasks feed each other: M2a feeds M3a and C2; M3a and C2 feed C3; M3a's hospital map feeds C4">
+      <defs><marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+      <g font-size="13" text-anchor="middle">
+        <rect x="10" y="135" width="120" height="60" rx="10" fill="#7a8f99"/><text x="70" y="160" fill="#fff" font-weight="700">Synthetic</text><text x="70" y="178" fill="#fff">world</text>
+        <a href="../funnel/"><rect x="180" y="30" width="130" height="60" rx="10" fill="#1d6b8a"/><text x="245" y="55" fill="#fff" font-weight="700">M2a</text><text x="245" y="73" fill="#fff">funnel</text></a>
+        <a href="../hco-flow/"><rect x="180" y="135" width="130" height="60" rx="10" fill="#1d6b8a"/><text x="245" y="160" fill="#fff" font-weight="700">M3a</text><text x="245" y="178" fill="#fff">HCO flow</text></a>
+        <a href="../testing/"><rect x="180" y="240" width="130" height="60" rx="10" fill="#1d6b8a"/><text x="245" y="265" fill="#fff" font-weight="700">C2</text><text x="245" y="283" fill="#fff">testing</text></a>
+        <a href="../partnership/"><rect x="370" y="30" width="130" height="60" rx="10" fill="#3aa0c4"/><text x="435" y="55" fill="#fff" font-weight="700">C4</text><text x="435" y="73" fill="#fff">partnerships</text></a>
+        <a href="../placement/"><rect x="500" y="185" width="130" height="60" rx="10" fill="#ff2e7e"/><text x="565" y="210" fill="#fff" font-weight="700">C3</text><text x="565" y="228" fill="#fff">device placement</text></a>
+      </g>
+      <g stroke="currentColor" stroke-width="2" fill="none">
+        <path d="M130,160 L178,70" marker-end="url(#ha)"/><path d="M130,165 L178,165" marker-end="url(#ha)"/><path d="M130,170 L178,262" marker-end="url(#ha)"/>
+        <path d="M245,90 L245,133" marker-end="url(#ha)"/><path d="M310,262 L498,222" marker-end="url(#ha)"/><path d="M310,170 L498,208" marker-end="url(#ha)"/>
+        <path d="M310,150 L368,75" marker-end="url(#ha)"/><path d="M310,55 C350,120 450,150 520,183" marker-end="url(#ha)" stroke-dasharray="4 4"/>
+      </g>
+      <g font-size="11" fill="currentColor" opacity=".8"><text x="252" y="118">stage table</text><text x="318" y="108">hospital map</text><text x="390" y="258">tests by site</text><text x="388" y="183">inflow, reach</text><text x="400" y="128">conversion</text></g>
+    </svg>
+    <figcaption>Arrows show which output feeds which task. Click a box to open its page.</figcaption>
+  </figure>
+</div></header>
+<section class="band paper"><div class="wrap">
+  <h2>The tasks</h2>
+  <div class="three">
+    <a class="card" href="../funnel/" style="text-decoration:none;color:inherit"><h3>M2a · Funnel</h3><p>Where do patients stall between testing and Rezdiffra? Episodes, conversion with confidence intervals, Kaplan–Meier, maturity curves.</p></a>
+    <a class="card" href="../hco-flow/" style="text-decoration:none;color:inherit"><h3>M3a · HCO flow</h3><p>Primary hospital per doctor (BR-05), handoffs between hospitals, PageRank, betweenness, Leiden communities, retention.</p></a>
+    <a class="card" href="../testing/" style="text-decoration:none;color:inherit"><h3>C2 · Testing</h3><p>Device sites matched to hospitals, claims capture rate, lagged association with Rezdiffra starts, adoption and peer exposure.</p></a>
+    <a class="card" href="../partnership/" style="text-decoration:none;color:inherit"><h3>C4 · Partnerships</h3><p>Endo ↔ GI/Hep backbone, partner hubs, unpartnered endocrinologists and evidence-based partner suggestions.</p></a>
+    <a class="card" href="../placement/" style="text-decoration:none;color:inherit"><h3>C3 · Placement</h3><p>Score eligible sites on demand, reach, conversion, overlap and access; pick the next devices with coverage and community spread.</p></a>
+    <div class="card"><h3>Synthetic world</h3><div class="kpis" id="hub-world"></div><p class="small"><a href="../renewal-lab/downloads/synthetic_world.zip">Download it (CSV)</a></p></div>
+  </div>
+  <h3>Automatic checks of this run</h3>
+  <div id="hub-checks"></div>
+</div></section>
+
+<footer class="band paper"><div class="wrap"><p class="small">Every doctor, hospital, patient, plan, device and number on
+this page is invented (synthetic) and was produced by the task's Python code. It shows how the analysis works, not
+real results. Field use of any real C4 or C3 output needs Madrigal review, Legal/Privacy/Compliance clearance and the
+22 Feb 2027 gate.</p><p class="small">Other renewal tasks: <a href="../tasks/">All tasks</a> <a href="../funnel/">M2a</a> <a href="../hco-flow/">M3a</a> <a href="../testing/">C2</a> <a href="../partnership/">C4</a> <a href="../placement/">C3</a> · <a href="../">Influence map app</a> (its menu also holds the SOW 4 renewal screens)</p></div></footer>
+<script src="../renewal-lab/lab.js"></script>
+<script src="../renewal-lab/hub.js"></script>
+<script>{LAB.hub().then(()=>LAB.copyButtons()).catch(e=>console.error(e));}</script>
+</body></html>
