@@ -1,37 +1,39 @@
-<!DOCTYPE html>
-<html lang="en" data-data="../renewal-lab/data/"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>C2 · Velacur testing network</title>
-<meta name="description" content="C2 · Velacur testing network: Where testing happens and what follows it. Interactive explorer of the renewal analysis on invented data, with step-by-step pictures, results tables, validation checks and downloads.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../renewal-lab/lab.css">
-<link rel="icon" type="image/svg+xml" href="../favicon.svg">
-</head><body>
-<header class="band"><div class="wrap">
-  <span class="tag">C2 · Velacur testing network · synthetic data</span>
-  <h1>Where is Velacur testing happening, and does it lead to treatment?</h1>
-  <p class="lead">Match each device site to its hospital, check how many device tests also show up in claims, follow what happens at the ordering doctors in the next 90 and 180 days, and watch testing spread through the doctor network.</p>
-</div></header>
-<nav class="scroll" aria-label="On this page"><a href="#sites">Sites</a><a href="#capture">Capture rate</a><a href="#lag">After the test</a><a href="#spread">Adoption and spread</a><a href="#stats">Statistical tests</a><a href="#data">Downloads</a></nav>
-<section class="band paper" id="sites"><div class="wrap">
-  <h2><span class="num">1</span>Device sites matched to hospitals (entity resolution)</h2>
-  <div class="kpis" id="c2-kpis"></div>
-  <div id="c2-res"></div>
-  <div class="two"><div class="card"><h3>Normaliser</h3><div id="c2-norm"></div></div><div class="card"><h3>Test types in the feed (BR-06)</h3><div id="c2-types"></div></div></div>
-</div></section>
-<section class="band" id="capture"><div class="wrap"><h2><span class="num">2</span>Claims capture rate</h2><div id="c2-capture"></div></div></section>
-<section class="band paper" id="lag"><div class="wrap"><h2><span class="num">3</span>What follows the tests (90/180-day association)</h2><div id="c2-lag"></div></div></section>
-<section class="band" id="spread"><div class="wrap"><h2><span class="num">4</span>Adoption and spread</h2>
-  <div class="two"><div><h3 style="margin-top:0">New and repeat testers</h3><div id="c2-nr"></div></div><div><h3 style="margin-top:0">Are testers central?</h3><div id="c2-cent"></div><h3>Peer exposure calculator</h3><div id="c2-exp"></div><h3>Exposure and starting to test</h3><div id="c2-exp-res"></div></div></div>
-</div></section>
-<section class="band paper" id="stats"><div class="wrap"><h2><span class="num">5</span>Statistical tests and checks</h2><div id="c2-tests"></div><div id="c2-checks"></div></div></section>
-<section class="band" id="data"><div class="wrap"><h2><span class="num">6</span>Downloads</h2><ul><li><a href="../renewal-lab/downloads/c2_outputs.zip">C2 output tables (CSV)</a>, including the C2-04 site × month table handed to C3.</li><li><a href="../renewal-lab/downloads/synthetic_world.zip">The synthetic world (CSV)</a></li></ul></div></section>
-
-<footer class="band paper"><div class="wrap"><p class="small">Every doctor, hospital, patient, plan, device and number on
-this page is invented (synthetic) and was produced by the task's Python code. It shows how the analysis works, not
-real results. Field use of any real C4 or C3 output needs Madrigal review, Legal/Privacy/Compliance clearance and the
-22 Feb 2027 gate.</p><p class="small">Other renewal tasks: <a href="../tasks/">All tasks</a> <a href="../funnel/">M2a</a> <a href="../hco-flow/">M3a</a> <a href="../testing/" aria-current=page>C2</a> <a href="../partnership/">C4</a> <a href="../placement/">C3</a> · <a href="../">Influence map app</a> (its menu also holds the SOW 4 renewal screens)</p></div></footer>
-<script src="../renewal-lab/lab.js"></script>
-<script src="../renewal-lab/c2.js"></script>
-<script>{LAB.c2().then(()=>LAB.copyButtons()).catch(e=>console.error(e));}</script>
-</body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="See who actually shapes care — Madrigal Influence Intelligence finds the physicians who shape patient care — not just the ones who prescribe the most — using referral-network centrality across a nationwide claims graph."
+    />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14161c" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap"
+    />
+    <title>Velacur testing · Madrigal Influence Intelligence</title>
+    <!--
+      Applied before first paint so a dark-mode user never sees a white flash
+      while React boots. A separate file rather than an inline script so the
+      server's Content-Security-Policy can stay at script-src 'self' with no
+      'unsafe-inline' escape hatch.
+    -->
+    <script src="/theme-boot.js"></script>
+    <script src="/task-route.js" data-route="#/renewal/c2"></script>
+    <script type="module" crossorigin src="/assets/index-ChF6ADxK.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-De7NBCWJ.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BhaNhlTN.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      This application renders an interactive national physician-referral network and requires
+      JavaScript.
+    </noscript>
+  </body>
+</html>

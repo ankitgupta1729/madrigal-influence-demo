@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" data-data="../../renewal-lab/data/"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M3a · HCO patient flow · how it works</title>
+<meta name="description" content="M3a · HCO patient flow: How patients move between hospitals and practices. Step-by-step explanation of the analysis on invented data, with pictures, results, validation checks and downloads.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../renewal-lab/lab.css">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+</head><body>
+<div class="scroll" style="position:static"><a href="../">← Back to the Care network screen in the app</a></div>
+<header class="band"><div class="wrap">
+  <span class="tag">M3a · HCO patient flow · synthetic data</span>
+  <h1>How do patients move between hospitals and practices?</h1>
+  <p class="lead">Give every doctor one home hospital (BR-05), turn each patient's next stage at a different hospital into a handoff, then score and group the hospitals.</p>
+</div></header>
+<nav class="scroll" aria-label="On this page"><a href="#graph">Hospital graph</a><a href="#br05">BR-05 calculator</a><a href="#map">Doctor map</a><a href="#matrix">Flow matrix</a><a href="#scores">Scores</a><a href="#stats">Statistics</a><a href="#checks">Checks</a><a href="#data">Downloads</a></nav>
+<section class="band paper" id="graph"><div class="wrap">
+  <h2><span class="num">1</span>The hospital graph</h2>
+  <div class="kpis" id="m3a-kpis"></div>
+  <div id="m3a-graph"></div>
+</div></section>
+<section class="band" id="br05"><div class="wrap">
+  <h2><span class="num">2</span>BR-05 calculator: one doctor's primary hospital</h2>
+  <p>Type claim counts or pick a handbook example. The six rules run live: at least 5 claims; single if top ≥ 60% and second &lt; 25%; multi if second ≥ 25% or the top two are within 15 points; otherwise single + uncertain; exact ties go to the reference parent, then the lowest HCO number.</p>
+  <div id="m3a-calc"></div>
+</div></section>
+<section class="band paper" id="map"><div class="wrap"><h2><span class="num">3</span>Every doctor's mapping</h2><div id="m3a-map"></div></div></section>
+<section class="band" id="matrix"><div class="wrap"><h2><span class="num">4</span>Flow matrix</h2><div id="m3a-matrix"></div><h3>Funnel by doctor category</h3><div id="m3a-cat"></div><h3>Handoff window sensitivity</h3><div id="m3a-sens"></div></div></section>
+<section class="band paper" id="scores"><div class="wrap"><h2><span class="num">5</span>Hospital scores (handed to C3 as M3a-04)</h2><div id="m3a-scores"></div></div></section>
+<section class="band" id="stats"><div class="wrap"><h2><span class="num">6</span>Statistics</h2><div id="m3a-tests"></div><h3>How stable is each PageRank rank? (bootstrap over patients, 5th–95th percentile)</h3><div id="m3a-stab"></div></div></section>
+<section class="band paper" id="checks"><div class="wrap"><h2><span class="num">7</span>Reconciliation and checks</h2><div class="two"><div id="m3a-recon"></div><div id="m3a-checks"></div></div></div></section>
+<section class="band" id="data"><div class="wrap"><h2><span class="num">8</span>Downloads</h2><ul><li><a href="../../renewal-lab/downloads/m3a_outputs.zip">M3a output tables (CSV)</a>: hcp_hco_map, exceptions, flows, matrix, scores, PPR, statistics, checks.</li><li><a href="../../renewal-lab/downloads/synthetic_world.zip">The synthetic world (CSV)</a></li></ul></div></section>
+
+<footer class="band paper"><div class="wrap"><p class="small">This page explains how the Care network
+analysis works, step by step, on a small invented world produced by the task's Python code. The app screen at
+<a href="../">this task's path</a> shows the results as the field-facing product does. Every doctor, hospital, patient,
+plan, device and number here is invented.</p><p class="small">Other tasks in the app: <a href="../../funnel/">Patient journey</a> · <a href="../../testing/">Velacur testing</a> · <a href="../../partnership/">Partnerships</a> · <a href="../../placement/">Device placement</a></p></div></footer>
+<script src="../../renewal-lab/lab.js"></script>
+<script src="../../renewal-lab/m3a.js"></script>
+<script>{LAB.m3a().then(()=>LAB.copyButtons()).catch(e=>console.error(e));}</script>
+</body></html>

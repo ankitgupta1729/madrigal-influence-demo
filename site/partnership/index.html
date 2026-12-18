@@ -1,94 +1,39 @@
-<!DOCTYPE html>
-<html lang="en" data-data="../renewal-lab/data/"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>C4 · Endo–GI/Hep partnerships</title>
-<meta name="description" content="C4 · Endo–GI/Hep partnerships: Which endocrinologists have a liver-specialist partner. Interactive explorer of the renewal analysis on invented data, with step-by-step pictures, results tables, validation checks and downloads.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../renewal-lab/lab.css">
-<link rel="icon" type="image/svg+xml" href="../favicon.svg">
-</head><body>
-<header class="band"><div class="wrap">
-  <span class="tag">C4 · Endo → GI/Hep partnerships · synthetic data</span>
-  <h1>Which endocrinologists have a liver-specialist partner, and who should the rest partner with?</h1>
-  <p class="lead">Many MASH patients see an endocrinologist first; Rezdiffra is usually started by a GI or liver doctor. Step through the analysis below: find the real endo ↔ GI/Hep links, rank the GI/Hep hubs, find endos with no or weak partners, and suggest likely partners for them.</p>
-</div></header>
-<nav class="scroll" aria-label="On this page"><a href="#explore">Explore the network</a><a href="#how">How it works</a><a href="#hubs">Partner hubs</a><a href="#gaps">Gaps and suggestions</a><a href="#valid">Validation</a><a href="#calc">Calculators</a><a href="#rules">Plan rules</a><a href="#data">Downloads</a></nav>
-
-<section class="band paper" id="explore"><div class="wrap">
-  <h2><span class="num">1</span>Explore the partnership network</h2>
-  <div id="c4-ctl"></div>
-  <p id="c4-step-text" class="note"></p>
-  <div class="kpis" id="c4-kpis"></div>
-  <div class="two" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)">
-    <figure class="card xs" style="margin:0"><svg id="c4-svg" class="svgbox" style="min-width:600px" role="img" aria-label="Endocrinologists on the left, shared-contact doctors in the middle, GI/Hep doctors on the right, joined by shared-patient links"></svg>
-    <figcaption>Line thickness = shared patients. Click a doctor for details. Changing a threshold switches to the result the Python code computed for that setting.</figcaption></figure>
-    <aside class="card" id="c4-detail" aria-live="polite"></aside>
-  </div>
-</div></section>
-
-<section class="band" id="how"><div class="wrap">
-  <h2><span class="num">2</span>How the analysis works, in five steps</h2>
-  <div class="steps">
-    <div class="step"><b>1 · Subnetwork</b>Count the MASH-relevant patients each pair of doctors shares in the last 12 months. Keep endo ↔ GI/Hep pairs.</div>
-    <div class="step"><b>2 · Backbone</b>Disparity filter: keep a link only if it is surprisingly strong for the endo or the GI/Hep doctor (α &lt; 0.05).</div>
-    <div class="step"><b>3 · Hubs</b>Rank GI/Hep doctors by patients received, PageRank, eigenvector and HITS authority.</div>
-    <div class="step"><b>4 · Gaps</b>Endos with ≥ 20 relevant patients but no GI/Hep link (isolate) or a strongest link below 3 (weak).</div>
-    <div class="step"><b>5 · Suggestions</b>Score nearby hubs on shared contacts (Adamic–Adar, Jaccard), same hospital, same community and distance; apply plan rules; keep the top 3, labelled <i>inferred</i>.</div>
-  </div>
-  <div class="warn"><b>Guardrails.</b> Links come from shared patients, not referrals (the claims source has no referring doctor). A shared hospital alone is never a partnership. Suggestions are inferred and kept apart from observed links. Nothing reaches the field before Madrigal review, Legal clearance and the 22 Feb 2027 gate.</div>
-</div></section>
-
-<section class="band paper" id="hubs"><div class="wrap">
-  <h2><span class="num">3</span>GI/Hep partner hubs</h2>
-  <p>Ranked on the backbone at the thresholds chosen above. "Patients in" is the number of shared patients on backbone links; HITS authority is high when strong endo senders link to you.</p>
-  <div id="c4-hubs"></div>
-</div></section>
-
-<section class="band" id="gaps"><div class="wrap">
-  <h2><span class="num">4</span>Endocrinologists without a strong partner</h2>
-  <p>Click a name in the network to see each suggestion's score broken down into its five parts.</p>
-  <div id="c4-gaps"></div>
-</div></section>
-
-<section class="band paper" id="valid"><div class="wrap">
-  <h2><span class="num">5</span>Does it hold up? Validation</h2>
-  <div class="two">
-    <div><h3 style="margin-top:0">Back-test: did suggestions come true?</h3><p>The code pretended it was 180 days earlier, scored every not-yet-linked endo × GI/Hep pair from the past network only, then checked which pairs started sharing patients afterwards. AUC 0.5 is a coin flip; 1.0 is perfect.</p><div id="c4-backtest"></div></div>
-    <div><h3 style="margin-top:0">Multiple testing</h3><p>Every link is tested from both ends. Even if every link were noise, some would pass α = 0.05 by luck, so the backbone is a filter, not proof.</p><div id="c4-mt"></div></div>
-  </div>
-  <h3>Sensitivity to the thresholds</h3><div id="c4-sens"></div>
-  <h3>Automatic checks of this run</h3><div id="c4-checks"></div>
-</div></section>
-
-<section class="band" id="calc"><div class="wrap">
-  <h2><span class="num">6</span>Calculators: the handbook examples, live</h2>
-  <div class="three">
-    <div class="card"><h3>Disparity filter</h3><p class="small">Edit one endo's shared-patient counts. The default is the handbook's E1 (20, 3, 2, 1).</p><div id="c4-calc-disp"></div></div>
-    <div class="card"><h3>HITS, round by round</h3><p class="small">Authority (GI/Hep) and hub (endo) scores feed each other until they settle at 0.811 / 0.156 / 0.033.</p><div id="c4-calc-hits"></div></div>
-    <div class="card"><h3>Link prediction for E5</h3><p class="small">Shared contacts of E5 (P1, P2, P3) with each candidate. Contacts who know few people count more.</p><div id="c4-calc-lp"></div></div>
-  </div>
-</div></section>
-
-<section class="band paper" id="rules"><div class="wrap">
-  <h2><span class="num">7</span>Plan rules (C4-01, effective-dated)</h2>
-  <p>A suggestion is kept only if the candidate's specialty can prescribe for at least half of the endo's patients' plans. Expired and future rules are kept in the table but not applied.</p>
-  <div id="c4-rules"></div>
-</div></section>
-
-<section class="band" id="data"><div class="wrap">
-  <h2><span class="num">8</span>Downloads</h2>
-  <ul>
-    <li><a href="../renewal-lab/downloads/c4_outputs.zip">C4 output tables (CSV)</a>: hubs, gap list, candidate partners with evidence, observed links, plan rules, sensitivity, back-test, checks.</li>
-    <li><a href="../renewal-lab/downloads/synthetic_world.zip">The synthetic world (CSV)</a>: the invented input tables every task reads.</li>
-    <li><a href="../renewal-lab/data/c4.json">Page data (JSON)</a></li>
-  </ul>
-</div></section>
-
-<footer class="band paper"><div class="wrap"><p class="small">Every doctor, hospital, patient, plan, device and number on
-this page is invented (synthetic) and was produced by the task's Python code. It shows how the analysis works, not
-real results. Field use of any real C4 or C3 output needs Madrigal review, Legal/Privacy/Compliance clearance and the
-22 Feb 2027 gate.</p><p class="small">Other renewal tasks: <a href="../tasks/">All tasks</a> <a href="../funnel/">M2a</a> <a href="../hco-flow/">M3a</a> <a href="../testing/">C2</a> <a href="../partnership/" aria-current=page>C4</a> <a href="../placement/">C3</a> · <a href="../">Influence map app</a> (its menu also holds the SOW 4 renewal screens)</p></div></footer>
-<script src="../renewal-lab/lab.js"></script>
-<script src="../renewal-lab/c4.js"></script>
-<script>{LAB.c4().then(()=>LAB.copyButtons()).catch(e=>console.error(e));}</script>
-</body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="See who actually shapes care — Madrigal Influence Intelligence finds the physicians who shape patient care — not just the ones who prescribe the most — using referral-network centrality across a nationwide claims graph."
+    />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14161c" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/madrigal-influence-demo/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap"
+    />
+    <title>Partnerships · Madrigal Influence Intelligence</title>
+    <!--
+      Applied before first paint so a dark-mode user never sees a white flash
+      while React boots. A separate file rather than an inline script so the
+      server's Content-Security-Policy can stay at script-src 'self' with no
+      'unsafe-inline' escape hatch.
+    -->
+    <script src="/madrigal-influence-demo/theme-boot.js"></script>
+    <script src="/madrigal-influence-demo/task-route.js" data-route="#/renewal/c4"></script>
+    <script type="module" crossorigin src="/madrigal-influence-demo/assets/index-C5Xqycvz.js"></script>
+    <link rel="modulepreload" crossorigin href="/madrigal-influence-demo/assets/react-De7NBCWJ.js">
+    <link rel="stylesheet" crossorigin href="/madrigal-influence-demo/assets/index-BhaNhlTN.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      This application renders an interactive national physician-referral network and requires
+      JavaScript.
+    </noscript>
+  </body>
+</html>

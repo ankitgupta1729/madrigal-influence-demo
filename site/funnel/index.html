@@ -1,59 +1,39 @@
-<!DOCTYPE html>
-<html lang="en" data-data="../renewal-lab/data/"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>M2a · HCP pathway funnel</title>
-<meta name="description" content="M2a · HCP pathway funnel: Where patients stall between testing and Rezdiffra. Interactive explorer of the renewal analysis on invented data, with step-by-step pictures, results tables, validation checks and downloads.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../renewal-lab/lab.css">
-<link rel="icon" type="image/svg+xml" href="../favicon.svg">
-</head><body>
-<header class="band"><div class="wrap">
-  <span class="tag">M2a · HCP pathway funnel · synthetic data</span>
-  <h1>Where do patients stall between testing and Rezdiffra?</h1>
-  <p class="lead">Every patient is followed through four stages: tested, diagnosed, treated, on Rezdiffra. Pick a doctor to see their funnel, then check how many patients really move on once everyone has had time to do so.</p>
-</div></header>
-<nav class="scroll" aria-label="On this page"><a href="#funnel">Funnel</a><a href="#conv">Conversion</a><a href="#km">Time to next stage</a><a href="#calc">Kaplan–Meier calculator</a><a href="#mat">Maturity curves</a><a href="#stats">Statistical tests</a><a href="#defs">Definitions and checks</a><a href="#data">Downloads</a></nav>
-<section class="band paper" id="funnel"><div class="wrap">
-  <h2><span class="num">1</span>The funnel</h2>
-  <div class="kpis" id="m2a-kpis"></div>
-  <div class="two"><div id="m2a-funnel"></div><div id="m2a-monthly"></div></div>
-  <div class="warn">Internal proof of concept: no doctor performance labels, no field release, associations only.</div>
-</div></section>
-<section class="band" id="conv"><div class="wrap">
-  <h2><span class="num">2</span>Conversion on observed denominators</h2>
-  <p>A patient tested last week cannot yet have been diagnosed within 90 days. Counting them makes conversion look too low, so each rate only counts patients who had the full window.</p>
-  <div id="m2a-conv"></div>
-</div></section>
-<section class="band paper" id="km"><div class="wrap">
-  <h2><span class="num">3</span>Time to the next stage (Kaplan–Meier)</h2>
-  <div id="m2a-km"></div>
-</div></section>
-<section class="band" id="calc"><div class="wrap">
-  <h2><span class="num">4</span>Kaplan–Meier calculator</h2>
-  <p>The default is the handbook example: 10 tested patients, 5 diagnosed, 5 still waiting. The naive count says 50%; Kaplan–Meier says 63% by day 120.</p>
-  <div id="m2a-km-calc"></div>
-</div></section>
-<section class="band paper" id="mat"><div class="wrap">
-  <h2><span class="num">5</span>Maturity curves by network position</h2>
-  <div id="m2a-mat"></div>
-  <h3>Bootstrap 95% intervals at months 6 and 12</h3><div id="m2a-bands"></div>
-</div></section>
-<section class="band" id="stats"><div class="wrap">
-  <h2><span class="num">6</span>Statistical tests</h2>
-  <p>Do patients of the most central doctors reach Rezdiffra faster or more often? On this synthetic data the answer is "no detectable difference", which is exactly how a null result should be reported.</p>
-  <div id="m2a-tests"></div>
-</div></section>
-<section class="band paper" id="defs"><div class="wrap">
-  <h2><span class="num">7</span>Definitions, reconciliation and checks</h2>
-  <div class="two"><div><h3 style="margin-top:0">Stage code lists (BR01_v1, proposed)</h3><div id="m2a-defs"></div></div><div><h3 style="margin-top:0">Claims in = kept + dropped</h3><div id="m2a-recon"></div><h3>Checks</h3><div id="m2a-checks"></div></div></div>
-</div></section>
-<section class="band" id="data"><div class="wrap"><h2><span class="num">8</span>Downloads</h2><ul><li><a href="../renewal-lab/downloads/m2a_outputs.zip">M2a output tables (CSV)</a>: funnel by doctor × month, conversion, Kaplan–Meier, maturity, tests, checks (patient-level tables are internal and not included).</li><li><a href="../renewal-lab/downloads/synthetic_world.zip">The synthetic world (CSV)</a></li></ul></div></section>
-
-<footer class="band paper"><div class="wrap"><p class="small">Every doctor, hospital, patient, plan, device and number on
-this page is invented (synthetic) and was produced by the task's Python code. It shows how the analysis works, not
-real results. Field use of any real C4 or C3 output needs Madrigal review, Legal/Privacy/Compliance clearance and the
-22 Feb 2027 gate.</p><p class="small">Other renewal tasks: <a href="../tasks/">All tasks</a> <a href="../funnel/" aria-current=page>M2a</a> <a href="../hco-flow/">M3a</a> <a href="../testing/">C2</a> <a href="../partnership/">C4</a> <a href="../placement/">C3</a> · <a href="../">Influence map app</a> (its menu also holds the SOW 4 renewal screens)</p></div></footer>
-<script src="../renewal-lab/lab.js"></script>
-<script src="../renewal-lab/m2a.js"></script>
-<script>{LAB.m2a().then(()=>LAB.copyButtons()).catch(e=>console.error(e));}</script>
-</body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="See who actually shapes care — Madrigal Influence Intelligence finds the physicians who shape patient care — not just the ones who prescribe the most — using referral-network centrality across a nationwide claims graph."
+    />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14161c" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/madrigal-influence-demo/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap"
+    />
+    <title>Patient journey · Madrigal Influence Intelligence</title>
+    <!--
+      Applied before first paint so a dark-mode user never sees a white flash
+      while React boots. A separate file rather than an inline script so the
+      server's Content-Security-Policy can stay at script-src 'self' with no
+      'unsafe-inline' escape hatch.
+    -->
+    <script src="/madrigal-influence-demo/theme-boot.js"></script>
+    <script src="/madrigal-influence-demo/task-route.js" data-route="#/renewal/m2a"></script>
+    <script type="module" crossorigin src="/madrigal-influence-demo/assets/index-C5Xqycvz.js"></script>
+    <link rel="modulepreload" crossorigin href="/madrigal-influence-demo/assets/react-De7NBCWJ.js">
+    <link rel="stylesheet" crossorigin href="/madrigal-influence-demo/assets/index-BhaNhlTN.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      This application renders an interactive national physician-referral network and requires
+      JavaScript.
+    </noscript>
+  </body>
+</html>
